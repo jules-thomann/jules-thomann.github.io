@@ -139,7 +139,7 @@ SK.camps=skF(600,165,sB(15,15,250,130,'',KC.b)+sT(140,45,'Triple-Entente',21,{b:
 {const X=y=>30+(y-1917)*25;const ev=(y,lx,ly,t,c)=>sC(X(y),95,6,c||KC.r,{op:.9})+sT(lx,ly,t,14);SK.f1939=skF(620,200,sA(20,95,600,95,{bend:0,w:3})+ev(1917,75,32,'1917 · Lénine\nrévolution russe')+ev(1922,155,128,'1922\nURSS créée')+ev(1924,230,32,'1924 · mort de Lénine\nStaline au pouvoir')+ev(1933,430,32,'30 janv. 1933\nHitler chancelier',KC.o)+ev(1934,430,128,'1934 · émeute des\nligues à Paris',KC.b)+ev(1935,505,170,'1935 · lois\nde Nuremberg',KC.o)+ev(1936,555,32,'1936 · Front\npopulaire',KC.b)+ev(1936.5,560,128,'1936-38\nGrande Terreur')+sT(320,190,'rouge : URSS · orange : Allemagne · bleu : France',14,{c:MU}),'L\'entre-deux-guerres en dates clés');}
 SK.tota=skF(620,275,sB(215,105,190,60,'régime\ntotalitaire',KC.y,21,{b:1})+sT(310,40,'Staline (URSS)',16,{c:MU})+sT(310,62,'Hitler (Allemagne)',16,{c:MU})+sB(10,15,195,62,'un chef tout-puissant\nculte de la personnalité',KC.p,15)+sB(415,15,195,62,'un parti unique\npas d\'élections libres',KC.b,15)+sB(10,190,195,62,'la propagande\naffiches, radio, défilés',KC.g,15)+sB(415,190,195,62,'la terreur\ngoulag · camps',KC.o,15)+sB(215,205,190,62,'l\'embrigadement\nde la jeunesse',KC.v,15)+sA(235,110,175,80)+sA(385,110,445,80)+sA(235,160,175,190)+sA(385,160,445,190)+sA(310,165,310,203,{bend:0}),'Les 5 piliers d\'un régime totalitaire');
 /* --- Géographie --- */
-SK.fra=skF(620,285,sP('M255 15L340 55L395 95L375 175L395 225L335 262L270 250L205 268L170 215L160 150L80 125L130 95L185 80L200 45Z',KC.g,{op:.18})+sL(355,70,195,250,{c:'#868e96',w:38,op:.4})+sC(255,92,13,KC.r,{op:.9})+sT(255,74,'Paris',15,{b:1})+[[325,175,'Lyon'],[332,240,'Marseille'],[258,40,'Lille'],[232,232,'Toulouse'],[178,195,'Bordeaux'],[150,140,'Nantes'],[365,95,'Strasbourg']].map(([x,y,n])=>sC(x,y,7,KC.r,{op:.9})+sT(x,y-11,n,13)).join('')+sT(375,190,'▲▲',15,{c:MU})+sT(230,280,'▲▲▲',15,{c:MU})+sA(300,140,345,215,{c:KC.o,w:3})+sA(220,120,150,170,{c:KC.o,w:3})+sC(440,40,9,KC.r,{op:.9})+sT(458,46,'grande aire urbaine',15,{a:'start'})+sL(430,85,452,85,{c:'#868e96',w:16,op:.5})+sT(458,80,'diagonale des',15,{a:'start'})+sT(458,98,'faibles densités',15,{a:'start'})+sA(428,138,455,138,{c:KC.o,w:3,bend:0})+sT(462,134,'migrations vers',15,{a:'start'})+sT(462,152,'le sud et l\'ouest',15,{a:'start'})+sT(440,195,'▲',15,{c:MU})+sT(458,195,'montagnes :',15,{a:'start'})+sT(458,213,'faibles densités',15,{a:'start'})+sT(440,250,'fortes densités : villes,',14,{a:'start',c:MU})+sT(440,268,'littoraux, Nord, Rhône',14,{a:'start',c:MU}),'Croquis simplifié : où vivent les Français ?');
+SK.fra=skF(620,285,sP('M255 10L405 85L395 232L276 268L150 245L75 105Z',KC.g,{op:.18})+sL(348,80,208,238,{c:'#868e96',w:38,op:.4})+sC(255,92,13,KC.r,{op:.9})+sT(255,74,'Paris',15,{b:1})+[[325,175,'Lyon'],[332,240,'Marseille'],[258,40,'Lille'],[232,232,'Toulouse'],[178,195,'Bordeaux'],[150,140,'Nantes'],[365,95,'Strasbourg']].map(([x,y,n])=>sC(x,y,7,KC.r,{op:.9})+sT(x,y-11,n,13)).join('')+sT(375,190,'▲▲',15,{c:MU})+sT(230,280,'▲▲▲',15,{c:MU})+sA(300,140,345,215,{c:KC.o,w:3})+sA(220,120,150,170,{c:KC.o,w:3})+sC(440,40,9,KC.r,{op:.9})+sT(458,46,'grande aire urbaine',15,{a:'start'})+sL(430,85,452,85,{c:'#868e96',w:16,op:.5})+sT(458,80,'diagonale des',15,{a:'start'})+sT(458,98,'faibles densités',15,{a:'start'})+sA(428,138,455,138,{c:KC.o,w:3,bend:0})+sT(462,134,'migrations vers',15,{a:'start'})+sT(462,152,'le sud et l\'ouest',15,{a:'start'})+sT(440,195,'▲',15,{c:MU})+sT(458,195,'montagnes :',15,{a:'start'})+sT(458,213,'faibles densités',15,{a:'start'})+sT(440,250,'fortes densités : villes,',14,{a:'start',c:MU})+sT(440,268,'littoraux, Nord, Rhône',14,{a:'start',c:MU}),'Croquis simplifié : où vivent les Français ?');
 /* --- EMC --- */
 {const X=y=>30+(y-1848)*4.1;const ev=(y,lx,ly,yr,t,c)=>sC(X(y),115,7,c,{op:.95})+sH(lx-22,ly-15,44,19,c)+sT(lx,ly,yr,15,{b:1})+sT(lx,ly+18,t,14);SK.lib=skF(620,240,sA(15,115,605,115,{bend:0,w:3})+ev(1848,60,48,'1848','abolition de\nl\'esclavage',KC.g)+ev(1848,75,148,'1848','suffrage universel\nmasculin',KC.r)+ev(1864,110,200,'1864','droit de grève',KC.b)+ev(1881,165,48,'1881','liberté de\nla presse',KC.y)+ev(1882,215,148,'1882','école publique\nlaïque',KC.n)+ev(1884,245,10+20,'1884','liberté syndicale',KC.b)+ev(1901,290,200,'1901','liberté d\'association',KC.v)+ev(1905,300,70,'1905','laïcité',KC.n)+ev(1944,424,48,'1944','droit de vote\ndes femmes',KC.r)+ev(1981,545,148,'1981','abolition de la\npeine de mort',KC.g),'Vert : libertés individuelles · jaune : expression · bleu : droits sociaux · gris : conscience · rouge : droits politiques');}
 SK.cere=skF(620,185,sL(45,30,45,125,{w:3})+sB(47,32,22,40,'',KC.b,1,{r:2})+sB(69,32,22,40,'',null,1,{r:2})+sB(91,32,22,40,'',KC.r,1,{r:2})+sT(75,150,'drapeau tricolore\nla République',14)+sC(180,108,9,'currentColor',{op:.9})+sL(189,108,189,52)+sC(215,98,9,'currentColor',{op:.9})+sL(224,98,224,42)+sL(189,52,224,42,{w:5})+sT(200,150,'la Marseillaise\nhymne national',14)+[[300,55,KC.r],[320,48,KC.p],[340,58,KC.r],[310,72,KC.y],[332,74,KC.p]].map(([x,y,c])=>sC(x,y,10,c,{op:.8})).join('')+sL(320,82,310,125)+sL(320,82,320,125)+sL(320,82,332,125)+sP('M302 105Q320 115 338 105',KC.g)+sT(320,150,'dépôt de gerbe\nhommage',14)+sC(445,78,34,null)+sL(445,78,445,54,{w:3})+sL(445,78,462,88,{w:3})+sT(445,150,'minute de silence\nrecueillement',14)+sP('M540 125H586L578 115V58L563 32L548 58V115Z',KC.n)+sL(555,72,571,72)+sL(555,82,571,82)+sL(555,92,571,92)+sL(555,102,571,102)+sT(563,150,'monument aux morts\nles noms gravés',14),'Les symboles et les gestes du 11 Novembre');
@@ -165,6 +165,151 @@ SK.pla=skF(620,265,sT(310,22,'passé simple = 1er plan : les actions qui font av
 SK.mot=skF(620,150,sB(40,30,100,56,'dé',KC.p,26)+sB(140,30,160,56,'voil',KC.y,26)+sB(300,30,100,56,'er',KC.b,26)+sT(90,110,'préfixe',16,{b:1})+sT(90,130,'change le sens',14,{c:MU})+sT(220,110,'radical',16,{b:1})+sT(220,130,'porte le sens',14,{c:MU})+sT(350,110,'suffixe',16,{b:1})+sT(350,130,'change la classe',14,{c:MU})+sT(520,48,'in · flamm · able',18,{b:1})+sT(520,78,'il · lég · al',18)+sT(520,108,'chanson · nette',18)+sT(520,135,'mal · heur',18),'Un mot se découpe comme un train');
 SK.exp=skF(620,180,sH(122,80,64,30,KC.y)+sH(193,80,142,30,KC.b)+sH(340,80,262,30,KC.p)+sT(30,102,'le chien',22,{a:'start',b:1})+sT(128,102,'blanc',22,{a:'start'})+sT(199,102,'de Stéphanie',22,{a:'start'})+sT(346,102,'qui adore les gaufres',22,{a:'start'})+sA(154,76,90,76,{bend:.35})+sA(264,76,100,74,{bend:.25})+sA(470,76,110,72,{bend:.17})+sT(154,140,'adjectif',15,{b:1})+sT(154,160,'épithète',14,{c:MU})+sT(264,140,'groupe prépositionnel',15,{b:1})+sT(264,160,'complément du nom',14,{c:MU})+sT(470,140,'proposition subordonnée relative',15,{b:1})+sT(470,160,'complément de l\'antécédent',14,{c:MU}),'Trois façons d\'enrichir un nom (+ l\'apposition, entre virgules)');
 SK.eno=skF(620,225,sB(10,20,170,56,'énonciateur\nqui parle ?',KC.y,16)+sA(184,48,220,48,{bend:0})+sB(225,20,170,56,'énoncé\nle message',KC.n,16)+sA(399,48,435,48,{bend:0})+sB(440,20,170,56,'destinataire\nà qui ?',KC.b,16)+sT(310,106,'où ? quand ? → ici, là-bas · aujourd\'hui, demain · ce, cette',15)+sA(30,178,590,178,{bend:0,w:3})+sH(65,142,90,22,KC.p)+sT(110,159,'DOUTE',16,{b:1})+sH(250,142,120,22,KC.o)+sT(310,159,'PROBABILITÉ',16,{b:1})+sH(460,142,100,22,KC.g)+sT(510,159,'CERTITUDE',16,{b:1})+sT(110,205,'peut-être · il semble',14)+sT(310,205,'sans doute · probablement',14)+sT(510,205,'sûrement · évidemment',14),'La situation d\'énonciation et l\'échelle des modalisateurs');
+
+/* ============ CARTES À APPRENDRE ============ */
+const BLEU='#1c7ed6';
+const sE=(cx,cy,rx,ry,c,o={})=>`<ellipse class="rg" cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c||'none'}" fill-opacity="${c?(o.op??.5):0}" stroke="${o.ns?'none':'currentColor'}" stroke-width="${o.w||1.5}"${o.d?' stroke-dasharray="6 5"':''}/>`;
+const NB=(x,y,t)=>sC(x,y,11,KC.y,{op:.75})+sT(x,y+5,t,15,{b:1});
+const LAB=(mode,x,y,lab,num,s=14,o={})=>mode==='n'?(num==null?'':NB(x,y,num)):sT(x,y,lab,s,o);
+const poly=(pts,pj)=>'M'+pts.map(p=>pj(p).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
+
+/* --- la France (hexagone) --- */
+const HEX='M283 40L485 141L472 340L311 388L142 357L40 166Z';
+const CORSE='M522 362L534 366L538 392L526 412L516 392Z';
+const FRb=(c=KC.g,op=.2)=>sP(HEX,c,{op})+sP(CORSE,c,{op});
+const RIV=[['la Seine','M352 208Q320 165 283 151T205 84',[232,108]],['la Loire','M332 302Q300 240 268 196Q230 200 190 212T72 222',[205,232]],['la Garonne','M246 378Q250 350 252 340Q215 310 179 290T104 276',[200,322]],['le Rhône','M440 240Q410 250 378 263Q384 310 386 362',[404,312]],['le Rhin','M478 245Q486 200 484 150T505 95',[512,205]]];
+const MNT=[['les Alpes',[445,290,20,36],[445,295]],['les Pyrénées',[232,372,58,11],[232,377]],['le Massif\ncentral',[305,288,32,28],[305,284]],['le Jura',[447,230,9,18],[418,222]],['les Vosges',[459,178,8,22],[430,172]]];
+const SEA=[['mer du Nord',[335,22]],['la Manche',[112,98]],['océan\nAtlantique',[55,292]],['mer Méditerranée',[392,418]]];
+const VOI=[['Royaume-Uni',[105,40]],['Belgique',[362,62]],['Luxembourg',[452,100]],['Allemagne',[565,150]],['Suisse',[545,245]],['Italie',[565,318]],['Espagne',[185,418]],['Andorre',[272,412]]];
+function mapFphy(mode){const n=mode==='n';let g=FRb();
+ g+=MNT.map(([l,[x,y,rx,ry]],i)=>sE(x,y,rx,ry,KC.t,{op:.55})).join('');
+ g+=RIV.map(([l,d])=>sP(d,null,{s:BLEU,w:3.5})).join('');
+ g+=sC(283,151,5,'#212529',{op:1})+sT(296,146,'Paris',13,{a:'start',c:MU});
+ g+=RIV.map(([l,d,[x,y]],i)=>n?NB(x,y,i+1):sT(x,y,l,15,{b:1,c:BLEU})).join('');
+ g+=MNT.map(([l,e,[x,y]],i)=>n?NB(x,y,'ABCDE'[i]):sT(x,y,l,14,{b:1})).join('');
+ return g}
+function mapFvoi(mode){const n=mode==='n';let g=FRb();
+ g+=sT(283,200,'FRANCE',22,{b:1,c:MU});
+ g+=SEA.map(([l,[x,y]],i)=>n?NB(x,y,i+1):sT(x,y,l,16,{b:1,c:BLEU})).join('');
+ g+=VOI.map(([l,[x,y]],i)=>n?NB(x,y,'ABCDEFGH'[i]):sT(x,y,l,i===2||i===7?12:15,{b:1})).join('');
+ return g}
+
+/* --- les 13 régions (schéma) --- */
+const REG=[
+ ['Hauts-de-\nFrance',[[225,70],[283,40],[350,73],[345,115],[300,122],[250,128],[240,105]],[290,85],KC.b],
+ ['Normandie',[[130,119],[225,70],[240,105],[250,128],[235,150],[215,170],[180,165],[130,150]],[192,132],KC.y],
+ ['Bretagne',[[40,166],[130,119],[130,150],[120,200],[61,205]],[92,172],KC.g],
+ ['Île-de-\nFrance',[[250,128],[300,122],[310,155],[300,178],[265,172],[235,150]],[275,145],KC.p],
+ ['Grand Est',[[300,122],[345,115],[350,73],[485,141],[481,230],[420,225],[380,190],[310,155]],[410,165],KC.o],
+ ['Pays de\nla Loire',[[130,150],[180,165],[215,170],[205,215],[200,255],[150,270],[82,245],[61,205],[120,200]],[150,212],KC.v],
+ ['Centre-\nVal de Loire',[[215,170],[235,150],[265,172],[300,178],[310,190],[300,250],[250,262],[200,255],[205,215]],[255,210],KC.y],
+ ['Bourgogne-\nFranche-\nComté',[[310,155],[380,190],[420,225],[481,230],[479,262],[420,258],[350,252],[300,250],[310,190],[300,178]],[372,218],KC.g],
+ ['Nouvelle-\nAquitaine',[[82,245],[150,270],[200,255],[250,262],[270,300],[235,325],[215,370],[142,357]],[188,305],KC.p],
+ ['Auvergne-\nRhône-Alpes',[[250,262],[300,250],[350,252],[420,258],[479,262],[476,295],[430,300],[390,320],[350,315],[300,295],[270,300]],[355,277],KC.b],
+ ['Occitanie',[[215,370],[235,325],[270,300],[300,295],[350,315],[386,366],[311,388]],[290,345],KC.o],
+ ['PACA',[[350,315],[390,320],[430,300],[476,295],[472,340],[386,366]],[425,330],KC.v],
+ ['Corse',[[522,362],[534,366],[538,392],[526,412],[516,392]],[555,392],KC.y]];
+function mapReg(mode){const n=mode==='n';
+ let g=REG.map(([l,pts,,c])=>sP('M'+pts.map(p=>p.join(' ')).join('L')+'Z',c,{op:.45})).join('');
+ g+=REG.map(([l,,[x,y]],i)=>n?NB(x,y,i+1):sT(x,y,l,12,{b:1})).join('');
+ if(!n)g+=sT(560,420,'PACA = Provence-\nAlpes-Côte d\'Azur',11,{c:MU});
+ return g}
+
+/* --- les grandes aires urbaines --- */
+const VIL=[['Paris',283,151,15],['Lyon',378,263,10],['Marseille',387,353,10],['Lille',287,78,7],['Toulouse',252,340,7],['Bordeaux',179,290,7],['Nice',452,330,7],['Nantes',141,216,7],['Strasbourg',466,160,7],['Montpellier',328,348,6],['Rennes',162,179,6]];
+const VOFF=[[0,-21],[-26,-12],[44,14],[25,-6],[-4,22],[0,22],[0,-14],[-6,22],[-2,24],[0,-14],[0,-13]];
+function mapVil(mode){const n=mode==='n';let g=FRb(KC.g,.16);
+ g+=VIL.map(([l,x,y,r])=>sC(x,y,r,KC.r,{op:.85})).join('');
+ g+=sT(272,63,'★',15,{c:KC.r});
+ g+=VIL.map(([l,x,y],i)=>{const [dx,dy]=VOFF[i];const L=Math.hypot(dx,dy),R=VIL[i][3]+12;return n?NB(x+dx/L*R,y+dy/L*R,i+1):sT(x+dx,y+dy+4,l,15,{b:1})}).join('');
+ if(!n)g+=sT(258,60,'Steenvoorde',12,{a:'end',c:MU});
+ g+=sC(545,40,13,KC.r,{op:.85})+sT(565,45,'Paris',13,{a:'start'})+sC(545,72,9,KC.r,{op:.85})+sT(565,77,'2e et 3e',13,{a:'start'})+sC(545,100,6,KC.r,{op:.85})+sT(565,105,'les autres',13,{a:'start'});
+ return g}
+
+/* --- le monde --- */
+const PW=([lo,la])=>[5+(lo+180)*1.333,10+(84-la)*1.45];
+const CONT={
+ an:[[-165,65],[-140,70],[-95,72],[-80,63],[-62,56],[-65,45],[-76,35],[-81,25],[-97,20],[-90,15],[-83,9],[-106,23],[-117,32],[-125,48],[-140,59],[-165,60]],
+ gr:[[-50,82],[-25,81],[-20,70],[-43,60],[-55,70]],
+ as:[[-80,10],[-60,10],[-35,-5],[-40,-22],[-58,-38],[-68,-55],[-75,-45],[-72,-18],[-81,-5]],
+ eu:[[-9,37],[-9,43],[-1,46],[-5,48],[2,51],[8,54],[10,57],[5,61],[12,66],[20,70],[30,71],[42,68],[60,68],[57,50],[50,46],[42,42],[28,41],[26,38],[22,37],[18,40],[16,38],[12,44],[8,44],[3,43],[-2,37]],
+ uk:[[-6,50],[2,51],[-2,58],[-6,57]],
+ af:[[-17,21],[-10,30],[-5,36],[10,37],[32,31],[35,28],[43,12],[51,12],[40,-5],[40,-15],[32,-27],[20,-35],[12,-17],[9,0],[-8,4],[-17,14]],
+ mg:[[44,-16],[50,-14],[47,-25],[44,-22]],
+ asi:[[60,68],[75,73],[110,77],[140,72],[180,68],[175,62],[160,55],[142,47],[130,37],[122,30],[120,22],[108,12],[103,2],[98,14],[90,22],[80,8],[73,20],[64,25],[56,25],[53,17],[44,12],[35,30],[36,36],[28,41],[42,42],[50,46],[57,50]],
+ jp:[[130,31],[141,36],[142,44],[139,40]],
+ oc:[[114,-22],[130,-12],[142,-11],[153,-27],[147,-38],[135,-35],[115,-34]],
+ nz:[[172,-40],[178,-38],[173,-46],[167,-46]],
+ pg:[[132,-2],[150,-6],[142,-9]],
+ an2:[[-180,-70],[-120,-72],[-60,-64],[0,-70],[60,-67],[120,-66],[180,-70],[180,-78],[-180,-78]]};
+const CCOL={an:KC.o,gr:KC.n,as:KC.g,eu:KC.b,uk:KC.b,af:KC.y,mg:KC.y,asi:KC.p,jp:KC.p,oc:KC.v,nz:KC.v,pg:KC.v,an2:KC.n};
+const worldB=(col=true,op=.45)=>Object.entries(CONT).map(([k,p])=>sP(poly(p,PW),col?CCOL[k]:KC.n,{op:col?op:.55,w:1.5})).join('');
+const LIG=[['cercle polaire arctique',66.6],['tropique du Cancer',23.4],['équateur',0],['tropique du Capricorne',-23.4],['cercle polaire antarctique',-66.6]];
+function mapMonde(mode){const n=mode==='n';let g=worldB();
+ g+=LIG.map(([l,la])=>{const y=PW([0,la])[1];return sL(5,y,485,y,{c:la===0?KC.r:'#868e96',w:la===0?2.2:1.5,d:la!==0})}).join('');
+ g+=LIG.map(([l,la],i)=>{const y=PW([0,la])[1];return n?NB(500,y,'ABCDE'[i]):sT(492,y+4,l,12,{a:'start',b:la===0,c:la===0?KC.r:undefined})}).join('');
+ const C=[['Amérique\ndu Nord',[-102,47]],['Amérique\ndu Sud',[-60,-12]],['Europe',[16,53]],['Afrique',[20,8]],['Asie',[92,50]],['Océanie',[134,-24]],['Antarctique',[30,-74]]];
+ const O=[['océan Pacifique',[-150,-8]],['océan\nAtlantique',[-37,18]],['océan\nIndien',[78,-14]],['océan Glacial Arctique',[-120,80]],['océan Glacial Antarctique',[-100,-60]]];
+ g+=C.map(([l,p],i)=>{const [x,y]=PW(p);return n?NB(x,y,i+1):sT(x,y,l,14,{b:1})}).join('');
+ g+=O.map(([l,p],i)=>{const [x,y]=PW(p);return n?NB(x,y,'FGHIJ'[i]):sT(x,y,l,13,{c:BLEU,b:1})}).join('');
+ return g}
+
+/* --- les outre-mer --- */
+const OM=[['Saint-Pierre-\net-Miquelon',[-56,47],[0,-30,'middle'],[22,-8]],['Guadeloupe,\nMartinique',[-61,15.5],[-12,-20,'end'],[-20,-12]],['Guyane',[-53,4],[12,10,'start'],[18,10]],['Mayotte',[45,-12.8],[-12,4,'end'],[-20,0]],['La Réunion',[55.5,-21],[8,20,'middle'],[20,8]],['Nouvelle-\nCalédonie',[165.5,-21.3],[-8,24,'middle'],[-20,6]],['Wallis-et-\nFutuna',[-176,-13.3],[-6,22,'start'],[4,-18]],['Polynésie\nfrançaise',[-149.5,-17.6],[12,-6,'start'],[22,-6]],['TAAF',[69.5,-49],[0,18,'middle'],[20,0]]];
+function mapOM(mode){const n=mode==='n';let g=worldB(false);
+ const [fx,fy]=PW([2.5,46.5]);g+=sC(fx,fy,6,KC.b,{op:.95})+(n?'':sT(fx+8,fy-8,'France\nmétropolitaine',11,{a:'start',c:MU}));
+ g+=OM.map(([l,p])=>{const [x,y]=PW(p);return sC(x,y,6,KC.r,{op:.95})}).join('');
+ g+=OM.map(([l,p,[dx,dy,a],[bx,by]],i)=>{const [x,y]=PW(p);return n?NB(x+bx,y+by,i+1):sT(x+dx,y+dy,l,12,{b:1,a})}).join('');
+ return g}
+
+/* --- l'Europe (histoire) --- */
+const PE=([lo,la])=>[10+(lo+10)*10.7,10+(61-la)*14];
+const EUR={
+ m:[[-9,37],[-9,43],[-2,43.5],[-1.5,46],[-4.5,48],[-1.5,49.5],[1.5,50.5],[3,51.3],[4.5,52.5],[7,53.5],[8.5,55],[8,57],[10.5,57.7],[10.5,56],[12.5,55.5],[11,54],[14,54],[18,54.7],[21,55],[21,57],[24,57.5],[24,59.4],[28,59.6],[30,61.5],[30,67],[31,70],[33,69.3],[41,66.5],[44,68],[55,68.5],[60,69],[60,46.5],[53,47],[48,46],[47,44],[42,43],[41.5,42],[39,44.5],[37,45],[35,45],[33,46],[30.5,46.5],[29.5,45],[28.5,43.5],[28,42],[29,41.2],[26,40.6],[23,40.5],[24,38],[23,36.5],[21.5,36.8],[21,38.5],[20,39.7],[19.5,41.7],[18.5,42.5],[16,43.5],[15,44.5],[13.7,45.6],[12.3,45.3],[12.3,44.5],[14,42.5],[16,41.8],[18.5,40.2],[17,39],[16.6,38],[15.7,38],[16,39.5],[15,40.2],[12,41.8],[10.5,43],[8.8,44.4],[7.5,43.8],[6,43.1],[3.2,43.3],[3,42],[0.8,41],[-0.3,39.5],[0,38.7],[-0.8,37.6],[-2,36.8],[-5.5,36],[-6.5,37]],
+ sc:[[5,58.5],[5.5,62],[10,64],[14,68],[19,70],[26,71],[30,70],[30,67],[30,61.5],[28,60.5],[23,60],[21.5,61],[21,63.5],[25,65.5],[22,65.8],[17.5,62.5],[18.5,60],[16.5,57],[14.3,55.5],[12.8,56],[11.3,58.5],[8,58]],
+ gb:[[-5.5,50],[1.5,51],[1.7,52.7],[0,53.5],[-2,55.8],[-1.8,57.6],[-3.5,58.6],[-5,58.6],[-6,56.5],[-5,55],[-3,54.5],[-4.5,53.3],[-4.2,52.2],[-5.2,51.7],[-3,51.3]],
+ ir:[[-6,52],[-6,54],[-7.5,55.2],[-10,54],[-10,51.6]],
+ an:[[26,40],[29,41.2],[35,42],[41.5,41.5],[44,40],[44,37],[36,36.5],[36,36],[30,36.3],[27,37],[26,39]],
+ si:[[12.4,38],[15.6,38.2],[15,36.7]],sa:[[8.4,39],[9.8,39.2],[9.5,41.2],[8.2,40.9]],co:[[8.6,41.4],[9.4,41.4],[9.5,43],[8.7,42.6]],
+ af:[[-11,34],[-6,35.8],[-1,35.3],[3,36.8],[10,37.3],[11,35],[11,34]]};
+const eurB=id=>`<clipPath id="${id}"><rect x="2" y="2" width="616" height="376" rx="10"/></clipPath><g clip-path="url(#${id})"><rect x="2" y="2" width="616" height="376" fill="${BLEU}" fill-opacity=".07"/>`+Object.values(EUR).map(p=>sP(poly(p,PE),KC.n,{op:.35,w:1.5})).join('')+'</g>';
+const EB=(lo,la,rx,ry,c)=>{const [x,y]=PE([lo,la]);return sE(x,y,rx*10.7,ry*14,c,{op:.5,d:1})};
+const ET=(lo,la,t,s=14,o={})=>{const [x,y]=PE([lo,la]);return sT(x,y,t,s,o)};
+const EP=(lo,la,c=KC.r)=>{const [x,y]=PE([lo,la]);return sC(x,y,5,c,{op:.95})};
+const ELEG=(x,y,c,t,d)=>(c?sE(x+14,y-4,14,9,c,{op:.5,d:1}):sL(x,y-4,x+28,y-4,{c:KC.r,w:4,d}))+sT(x+36,y+1,t,13,{a:'start'});
+const LINE=pts=>'M'+pts.map(p=>PE(p).map(v=>v.toFixed(1)).join(' ')).join('L');
+function mapE14(){let g=eurB('ceu14');
+ g+=EB(2.3,46.6,4.3,3.1,KC.b)+EB(-2.2,53.6,2.8,3.6,KC.b)+EB(35,55,9.5,5.5,KC.b)+EB(20.8,44,1.6,1.3,KC.b)+EB(11,51.6,5,2.7,KC.o)+EB(18.5,47.5,6,2.3,KC.o)+EB(34,39,8,2.4,KC.o)+EB(12.6,42.5,2.3,3.2,KC.v);
+ g+=ET(1.5,45.6,'France',16,{b:1})+ET(-2.2,54,'Royaume-\nUni',13,{b:1})+ET(36,55.5,'Russie',18,{b:1})+ET(20.8,43.9,'Serbie',11,{b:1})+ET(11,52.2,'Empire\nallemand',14,{b:1})+ET(18.8,47.5,'Autriche-Hongrie',14,{b:1})+ET(33,38.8,'Empire ottoman',15,{b:1})+ET(12.4,43,'Italie',13,{b:1});
+ g+=sP(LINE([[2.8,51.1],[2.9,50.6],[2.7,50],[3,49.6],[3.6,49.45],[4.3,49.3],[5.4,49.15],[5.6,48.9],[6.6,48.6],[7,48],[7.1,47.5]]),null,{s:KC.r,w:4.5});
+ g+=sP(LINE([[24,57],[26,55],[26,52],[25.5,49.5],[26,48.2]]),null,{s:KC.r,w:4.5,d:1});
+ const SB=(lo,la,t,dx,dy)=>{const [x,y]=PE([lo,la]);return sC(x,y,4,KC.r,{op:.95})+sC(x+dx,y+dy,8,'#fff',{op:.9})+sT(x+dx,y+dy+4,t,12,{b:1})};
+ g+=SB(2.7,49.95,'1',-12,-12)+SB(3.6,49.45,'2',-6,16)+SB(5.4,49.16,'3',12,14);
+ g+=sT(...PE([18.4,43.85]),'★',20,{c:KC.r})+ET(17,42.2,'Sarajevo 1914',12,{a:'start',b:1});
+ g+=EB(42,39.3,1.6,1.2,KC.r)+ET(41.5,43.4,'génocide des\nArméniens 1915',11,{b:1});
+ g+=ELEG(20,404,KC.b,'Triple Entente')+ELEG(180,404,KC.o,'Triple Alliance')+ELEG(340,404,KC.v,'Italie : Entente en 1915')+ELEG(20,432,null,'front Ouest : guerre de position')+ELEG(300,432,null,'front Est',1)+sT(20,460,'Batailles :  ① la Somme 1916   ② le Chemin des Dames 1917   ③ Verdun 1916',13,{a:'start',b:1});
+ return g}
+function mapE30(){let g=eurB('ceu30');
+ g+=EB(2.3,46.6,4.3,3.1,KC.b)+EB(-2.2,53.6,2.8,3.6,KC.b)+EB(36,55,10,5.8,KC.r)+EB(11,51.3,5,2.6,KC.o)+EB(12.6,42.5,2.3,3.2,KC.o);
+ g+=ET(2,47,'France',16,{b:1})+ET(2,46,'démocratie',12)+ET(-2.2,54.2,'Royaume-\nUni',13,{b:1})+ET(36,56,'URSS',19,{b:1})+ET(36,54.8,'Staline : communisme',13)+ET(11,52,'Allemagne',15,{b:1})+ET(11,51,'Hitler (1933) : nazisme',12)+ET(12.4,43.4,'Italie',13,{b:1})+ET(12.4,42.5,'Mussolini',12);
+ g+=ELEG(20,404,KC.b,'démocraties')+ELEG(180,404,KC.o,'régimes fascistes')+ELEG(380,404,KC.r,'régime communiste');
+ return g}
+
+const MAP={
+ fphy:skF(620,440,mapFphy('n'),'Fleuves : 1 à 5 · Montagnes : A à E'),
+ fvoi:skF(620,440,mapFvoi('n'),'Mers et océan : 1 à 4 · Pays voisins : A à H'),
+ freg:skF(620,440,mapReg('n'),'Les 13 régions métropolitaines'),
+ fvil:skF(620,440,mapVil('n'),'Les grandes aires urbaines'),
+ monde:skF(620,255,mapMonde('n'),'Continents : 1 à 7 · Lignes : A à E · Océans : F à J'),
+ om:skF(620,255,mapOM('n'),'Les territoires ultramarins')};
+SK.c_monde=skF(620,255,mapMonde('l'),'Le monde : continents, océans, grandes lignes imaginaires');
+SK.c_fphy=skF(620,440,mapFphy('l'),'La France : fleuves et montagnes');
+SK.c_fvoi=skF(620,440,mapFvoi('l'),'La France : mers, océan et pays voisins');
+SK.c_freg=skF(620,440,mapReg('l'),'Les 13 régions de France métropolitaine (schéma)');
+SK.c_fvil=skF(620,440,mapVil('l'),'Les grandes aires urbaines');
+SK.c_om=skF(620,255,mapOM('l'),'La France d\'outre-mer');
+SK.c_e14=skF(620,468,mapE14(),'L\'Europe dans la Première Guerre mondiale');
+SK.c_e30=skF(620,415,mapE30(),'L\'Europe des années 1930 : démocraties et régimes totalitaires');
 
 const S=[
 {id:'fr',nom:'Français',c:'#c8394f',ch:[
@@ -778,6 +923,7 @@ q:[
 ${SK.camps}
 <div class="warn">⚠ Dans ton cahier, l'Italie est placée avec l'Allemagne. Avant la guerre, elle était bien alliée de l'Allemagne et de l'Autriche-Hongrie (la Triple-Alliance), mais en 1915 elle entre en guerre <b>du côté de l'Entente</b>.</div>
 ${SK.f1418}
+${SK.c_e14}
 <table><tr><td><b>Août – octobre 1914</b></td><td>guerre de mouvement</td></tr><tr><td><b>Octobre 1914 – mars 1918</b></td><td>guerre de tranchées (guerre de position)</td></tr><tr><td><b>Mars – novembre 1918</b></td><td>retour à la guerre de mouvement</td></tr><tr><td><b>11 novembre 1918</b></td><td>armistice : fin des combats</td></tr></table>
 <div class="def"><b>Guerre de mouvement :</b> stratégie militaire utilisant des déplacements rapides pour remporter une victoire.<br><b>Guerre de tranchées :</b> guerre où les soldats sont enterrés dans des fossés creusés dans le sol ; des offensives cherchent régulièrement à faire reculer l'ennemi.<br><b>Front :</b> zone des combats.</div>
 <h3>2. Être soldat : combattre à Verdun (1916)</h3>
@@ -826,7 +972,11 @@ q:[
 ["La SDN (Société des Nations) a pour but…","de garantir la paix dans le monde",["de reconstruire l'Allemagne","d'organiser les Jeux olympiques","de juger les soldats"],"Elle est créée par le traité de Versailles."],
 ["Les « gueules cassées » sont…","des soldats défigurés par leurs blessures",["des déserteurs","des prisonniers de guerre","des monuments aux morts"],"Les États doivent aider les invalides, les veuves et les orphelins."],
 ["Combien de soldats sont morts pendant la Première Guerre mondiale ?","plus de 9 millions",["environ 900 000","plus de 90 millions","environ 300 000"],"Il faut y ajouter des millions de victimes civiles."],
-["Le slogan des anciens combattants pacifistes ?","« Plus jamais ça ! »",["« Vive la guerre ! »","« Tout le pouvoir aux soviets »","« Travail, famille, patrie »"],"D'autres anciens combattants, au contraire, exaltent la violence et l'ordre."]
+["Le slogan des anciens combattants pacifistes ?","« Plus jamais ça ! »",["« Vive la guerre ! »","« Tout le pouvoir aux soviets »","« Travail, famille, patrie »"],"D'autres anciens combattants, au contraire, exaltent la violence et l'ordre."],
+["Sur le front Ouest, où se trouve Verdun ?", "dans l'est de la France (la Meuse)", ["dans les Flandres", "en Alsace", "près de Paris"], "Sur la carte : Verdun est tout au bout est du front, en 1916."],
+["En 1914, quels pays forment la Triple Entente ?", "la France, le Royaume-Uni et la Russie", ["l'Allemagne, l'Autriche-Hongrie et l'Italie", "la France, l'Allemagne et la Russie", "le Royaume-Uni, l'Italie et l'Empire ottoman"], "Face à eux : l'Empire allemand et l'Autriche-Hongrie, rejoints par l'Empire ottoman."],
+["Dans quel empire a lieu le génocide des Arméniens, en 1915 ?", "l'Empire ottoman", ["l'Empire allemand", "l'Autriche-Hongrie", "la Russie"], "Sur la carte : à l'est de l'Anatolie."],
+["Où se trouve Sarajevo, où l'archiduc est assassiné en 1914 ?", "dans les Balkans (Bosnie, alors en Autriche-Hongrie)", ["en Allemagne", "en Russie", "en Belgique"], "Sur la carte : l'étoile rouge dans les Balkans."]
 ]},
 {id:'hg-h2',t:'Histoire · Démocraties fragilisées et expériences totalitaires',s:'Partie 1 · Thème 2 — L\'Europe de l\'entre-deux-guerres (URSS, Allemagne, France)',f:`
 <div class="def"><b>Problématique :</b> pourquoi et comment les démocraties sont-elles affaiblies alors que des régimes totalitaires s'installent en Russie et en Allemagne ?<br><b>Repères à connaître :</b> 1933-1945 l'Allemagne d'Hitler · 1936 le Front populaire</div>
@@ -841,6 +991,7 @@ ${SK.f1939}
 <div class="def"><b>La dictature :</b><br>• opposants enfermés dans des camps de concentration (<b>Dachau</b>, ouvert en 1933) ;<br>• propagande et culte du chef ; les jeunes sont embrigadés dans les <b>Jeunesses hitlériennes</b> ;<br>• antisémitisme d'État : les <b>lois de Nuremberg (1935)</b> excluent les Juifs de la nation allemande ; les violences s'aggravent (<b>Nuit de cristal</b>, novembre 1938).</div>
 <div class="def"><b>Nazisme :</b> idéologie raciste, antisémite, agressive et totalitaire élaborée par Hitler.<br><b>Antisémitisme :</b> haine envers les Juifs.<br><b>Führer :</b> guide suprême. <b>Chancelier :</b> chef du gouvernement allemand.<br><b>Crise :</b> situation de déséquilibre, voire de rupture, dans le domaine politique, économique ou social.<br><b>Régime totalitaire :</b> régime qui contrôle toute la société : un chef tout-puissant, un parti unique, la propagande, la terreur contre les opposants.</div>
 ${SK.tota}
+${SK.c_e30}
 <div class="warn">⚠ Le <b>goulag</b> est soviétique (Staline). En Allemagne nazie, on parle de <b>camps de concentration</b> (Dachau). Ne pas les mélanger dans une rédaction.</div>
 <h3>3. La France : une démocratie qui résiste</h3>
 <div class="def">Dans les années 1930, la France est touchée par la crise : chômage en hausse, baisse de la production industrielle, salaires et revenus agricoles en baisse.<br>Crise politique : le <b>6 février 1934</b>, les <b>ligues</b> d'extrême droite organisent une manifestation antiparlementaire violente à Paris.<br>Le <b>Front populaire</b> (radicaux, socialistes de la SFIO, communistes) gagne les élections législatives de <b>mai 1936</b>. <b>Léon Blum</b> devient le premier président du Conseil socialiste. Lois sociales : hausse des salaires, semaine de <b>40 heures</b>, <b>congés payés</b>. Politique culturelle : musées, sport et loisirs. Les milieux d'affaires sont hostiles au Front populaire.</div>
@@ -883,19 +1034,28 @@ q:[
 ["Léon Blum est…","le premier président du Conseil socialiste (1936)",["le chef des ligues","le président de la SDN","le chancelier allemand"],"Il dirige le gouvernement du Front populaire."],
 ["Quelles lois sociales sont adoptées en 1936 ?","hausse des salaires, semaine de 40 heures, congés payés",["semaine de 35 heures","droit de vote des femmes","suppression des syndicats"],"Les femmes n'obtiennent le droit de vote qu'en 1944."],
 ["Les 4 étapes pour analyser une affiche de propagande ?","identifier, décrire, analyser, expliquer",["lire, copier, résumer, conclure","décrire, juger, critiquer, noter","dater, signer, colorier, ranger"],"Au brevet : présenter, décrire, expliquer."],
-["La propagande, c'est…","l'ensemble des moyens utilisés pour diffuser des idées et influencer l'opinion",["une information neutre et vérifiée","une loi","un vote"],"Affiches, radio, films, discours, défilés…"]
+["La propagande, c'est…","l'ensemble des moyens utilisés pour diffuser des idées et influencer l'opinion",["une information neutre et vérifiée","une loi","un vote"],"Affiches, radio, films, discours, défilés…"],
+["Dans les années 1930, quel grand pays d'Europe de l'Ouest reste une démocratie avec la France ?", "le Royaume-Uni", ["l'Allemagne", "l'Italie", "l'URSS"], "Sur la carte : en bleu, les démocraties."]
 ]},
 {id:'hg-g0',t:'Géographie · Les repères de géographie',s:'Le monde, la France en Europe, fleuves, montagnes, climats, villes, outre-mer',f:`
+<div class="def"><b>Au brevet :</b> il faut savoir <b>localiser</b> et <b>nommer</b> ces repères sur une carte. Regarde chaque carte, cache les noms avec ta main et récite. Le quiz te montre les mêmes cartes avec des numéros à la place des noms.</div>
 <h3>1. Les grands repères terrestres</h3>
 <div class="def"><b>6 continents :</b> Amérique du Nord, Amérique du Sud, Europe, Afrique, Asie, Océanie (+ l'Antarctique).<br><b>5 océans :</b> Pacifique, Atlantique, Indien, Glacial Arctique, Glacial Antarctique.<br><b>Lignes imaginaires</b>, du nord au sud : cercle polaire arctique (Nord) · tropique du Cancer · <b>équateur</b> · tropique du Capricorne · cercle polaire antarctique (Sud).</div>
+${SK.c_monde}
 <h3>2. Le territoire français</h3>
 <div class="def"><b>Mers et océan :</b> mer du Nord, Manche, océan Atlantique, mer Méditerranée.<br><b>Pays voisins :</b> Belgique, Luxembourg, Allemagne, Suisse, Italie, Espagne (et Andorre, Monaco).<br><b>Fleuves :</b> la Seine (Paris, se jette dans la Manche) · la Loire (le plus long, Nantes, océan Atlantique) · la Garonne (Toulouse, Bordeaux, océan Atlantique) · le Rhône (Lyon, mer Méditerranée) · le Rhin (frontière avec l'Allemagne, Strasbourg, mer du Nord).<br><b>Montagnes :</b> Alpes (les plus hautes, Mont Blanc) · Pyrénées (frontière avec l'Espagne) · Massif central · Jura (frontière avec la Suisse) · Vosges.</div>
+<div class="def"><b>Astuce :</b> la France se dessine comme un <b>hexagone</b> (6 côtés) : 3 côtés bordés par la mer, 3 côtés par des frontières terrestres.</div>
+${SK.c_fvoi}
+${SK.c_fphy}
 <div class="def"><b>Les climats :</b> océanique (ouest : Bretagne, Normandie) · océanique dégradé (centre, Bassin parisien) · semi-continental (est : Alsace, Lorraine) · méditerranéen (sud-est, Corse) · montagnard (Alpes, Pyrénées, Massif central…).</div>
 <div class="def"><b>13 régions métropolitaines :</b> Hauts-de-France, Normandie, Bretagne, Pays de la Loire, Centre-Val de Loire, Île-de-France, Grand Est, Bourgogne-Franche-Comté, Nouvelle-Aquitaine, Auvergne-Rhône-Alpes, Occitanie, Provence-Alpes-Côte d'Azur, Corse.</div>
+${SK.c_freg}
 <div class="def"><b>Principales aires urbaines :</b> Paris (de loin la première), Lyon, Marseille, puis Lille, Toulouse, Bordeaux, Nice, Nantes, Strasbourg, Montpellier, Rennes.</div>
+${SK.c_fvil}
 <div class="def"><b>Massifs forestiers :</b> la plus grande forêt est celle des <b>Landes</b> (Sud-Ouest) ; aussi les Vosges, le Jura, la Sologne, le Morvan, les Cévennes…</div>
 <h3>3. Les territoires ultramarins</h3>
 <table><tr><td><b>Océan Atlantique / Amérique</b></td><td>Saint-Pierre-et-Miquelon (près du Canada), Guadeloupe, Martinique (Antilles), Guyane (Amérique du Sud)</td></tr><tr><td><b>Océan Indien</b></td><td>La Réunion, Mayotte</td></tr><tr><td><b>Océan Pacifique</b></td><td>Nouvelle-Calédonie, Wallis-et-Futuna, Polynésie française</td></tr><tr><td><b>Sud de l'océan Indien et Antarctique</b></td><td>TAAF (Terres australes et antarctiques françaises)</td></tr></table>
+${SK.c_om}
 <div class="warn">⚠ Les 5 DROM (départements et régions d'outre-mer) : Guadeloupe, Martinique, Guyane, La Réunion, Mayotte.</div>`,
 q:[
 ["Quelle ligne imaginaire partage la Terre entre hémisphère Nord et hémisphère Sud ?","l'équateur",["le tropique du Cancer","le méridien de Greenwich","le cercle polaire"],"Le tropique du Cancer est au nord de l'équateur, celui du Capricorne au sud."],
@@ -921,7 +1081,90 @@ q:[
 ["Saint-Pierre-et-Miquelon se trouve près…","du Canada",["de l'Australie","de Madagascar","du Brésil"],"Dans l'océan Atlantique nord."],
 ["Que signifie TAAF ?","Terres australes et antarctiques françaises",["Territoires africains et asiatiques français","Terres atlantiques et arctiques françaises","Transports aériens des Antilles françaises"],"Des îles du sud de l'océan Indien et une partie de l'Antarctique."],
 ["Quels sont les 5 DROM ?","Guadeloupe, Martinique, Guyane, La Réunion, Mayotte",["Guadeloupe, Martinique, Corse, Guyane, Tahiti","Nouvelle-Calédonie, Polynésie, Wallis, Mayotte, Réunion","Guyane, TAAF, Martinique, Corse, Mayotte"],"DROM = départements et régions d'outre-mer."],
-["Quel est le plus grand massif forestier de France ?","la forêt des Landes",["la forêt de Fontainebleau","la Sologne","le Morvan"],"Une immense forêt de pins dans le Sud-Ouest."]
+["Quel est le plus grand massif forestier de France ?","la forêt des Landes",["la forêt de Fontainebleau","la Sologne","le Morvan"],"Une immense forêt de pins dans le Sud-Ouest."],
+["{M:fphy}Quel fleuve porte le n° 1 ?", "la Seine", ["le Rhin", "la Garonne", "la Loire"], "Elle passe par Paris et se jette dans la Manche."],
+["{M:fphy}Quel fleuve porte le n° 2 ?", "la Loire", ["la Garonne", "le Rhône", "le Rhin"], "Le plus long fleuve de France : il passe par Nantes et se jette dans l'océan Atlantique."],
+["{M:fphy}Quel fleuve porte le n° 3 ?", "la Garonne", ["la Loire", "la Seine", "le Rhin"], "Elle passe par Toulouse et Bordeaux et se jette dans l'océan Atlantique."],
+["{M:fphy}Quel fleuve porte le n° 4 ?", "le Rhône", ["le Rhin", "la Garonne", "la Seine"], "Il passe par Lyon et se jette dans la mer Méditerranée."],
+["{M:fphy}Quel fleuve porte le n° 5 ?", "le Rhin", ["la Garonne", "la Seine", "la Loire"], "Il forme la frontière avec l'Allemagne, près de Strasbourg."],
+["{M:fphy}Sur cette carte, quel numéro correspond à la Loire ?", "le n° 2", ["le n° 3", "le n° 4", "le n° 1"], "Le plus long fleuve de France : il passe par Nantes et se jette dans l'océan Atlantique."],
+["{M:fphy}Sur cette carte, quel numéro correspond à la Seine ?", "le n° 1", ["le n° 5", "le n° 2", "le n° 4"], "Elle passe par Paris et se jette dans la Manche."],
+["{M:fphy}Quelle montagne est marquée A ?", "les Alpes", ["le Massif central", "le Jura", "les Pyrénées"], "Les plus hautes montagnes de France, avec le mont Blanc."],
+["{M:fphy}Quelle montagne est marquée B ?", "les Pyrénées", ["le Massif central", "les Vosges", "le Jura"], "Elles forment la frontière avec l'Espagne."],
+["{M:fphy}Quelle montagne est marquée C ?", "le Massif central", ["les Vosges", "les Alpes", "les Pyrénées"], "Un vieux massif au centre-sud du pays."],
+["{M:fphy}Quelle montagne est marquée D ?", "le Jura", ["les Vosges", "les Pyrénées", "le Massif central"], "Il forme la frontière avec la Suisse."],
+["{M:fphy}Quelle montagne est marquée E ?", "les Vosges", ["le Jura", "le Massif central", "les Alpes"], "À l'est, près de l'Alsace."],
+["{M:fphy}Sur cette carte, quelle lettre correspond au Massif central ?", "la lettre C", ["la lettre B", "la lettre E", "la lettre D"], "Un vieux massif au centre-sud du pays."],
+["{M:fphy}Sur cette carte, quelle lettre correspond aux Alpes ?", "la lettre A", ["la lettre B", "la lettre D", "la lettre E"], "Les plus hautes montagnes de France, avec le mont Blanc."],
+["{M:fvoi}Quelle mer (ou quel océan) porte le n° 1 ?", "la mer du Nord", ["la Manche", "la mer Méditerranée", "l'océan Atlantique"], "Elle borde la côte autour de Dunkerque."],
+["{M:fvoi}Quelle mer (ou quel océan) porte le n° 2 ?", "la Manche", ["la mer du Nord", "l'océan Atlantique", "la mer Méditerranée"], "Elle sépare la France du Royaume-Uni."],
+["{M:fvoi}Quelle mer (ou quel océan) porte le n° 3 ?", "l'océan Atlantique", ["la mer du Nord", "la mer Méditerranée", "la Manche"], "Il borde toute la côte ouest."],
+["{M:fvoi}Quelle mer (ou quel océan) porte le n° 4 ?", "la mer Méditerranée", ["la Manche", "l'océan Atlantique", "la mer du Nord"], "Elle borde la côte sud-est."],
+["{M:fvoi}Sur cette carte, quel numéro correspond à la Manche ?", "le n° 2", ["le n° 4", "le n° 3", "le n° 1"], "Elle sépare la France du Royaume-Uni."],
+["{M:fvoi}Quel pays est marqué A ?", "le Royaume-Uni", ["Andorre", "la Belgique", "le Luxembourg"], "De l'autre côté de la Manche."],
+["{M:fvoi}Quel pays est marqué B ?", "la Belgique", ["l'Allemagne", "Andorre", "l'Espagne"], "Notre voisin du nord, tout près de Steenvoorde."],
+["{M:fvoi}Quel pays est marqué C ?", "le Luxembourg", ["l'Espagne", "la Belgique", "l'Allemagne"], "Un petit pays entre la Belgique et l'Allemagne."],
+["{M:fvoi}Quel pays est marqué D ?", "l'Allemagne", ["le Royaume-Uni", "la Belgique", "l'Italie"], "À l'est, de l'autre côté du Rhin."],
+["{M:fvoi}Quel pays est marqué E ?", "la Suisse", ["la Belgique", "l'Espagne", "l'Italie"], "À l'est, de l'autre côté du Jura."],
+["{M:fvoi}Quel pays est marqué F ?", "l'Italie", ["Andorre", "la Suisse", "la Belgique"], "Au sud-est, de l'autre côté des Alpes."],
+["{M:fvoi}Quel pays est marqué G ?", "l'Espagne", ["Andorre", "la Suisse", "la Belgique"], "Au sud, de l'autre côté des Pyrénées."],
+["{M:fvoi}Quel pays est marqué H ?", "Andorre", ["le Luxembourg", "la Belgique", "l'Espagne"], "Un tout petit pays dans les Pyrénées."],
+["{M:freg}Quelle région porte le n° 1 ?", "les Hauts-de-France", ["l'Auvergne-Rhône-Alpes", "le Centre-Val de Loire", "la Corse"], "Notre région : Lille, Steenvoorde."],
+["{M:freg}Quelle région porte le n° 2 ?", "la Normandie", ["l'Occitanie", "la Nouvelle-Aquitaine", "les Hauts-de-France"], "Au bord de la Manche (Rouen, Caen)."],
+["{M:freg}Quelle région porte le n° 3 ?", "la Bretagne", ["la Bourgogne-Franche-Comté", "la Nouvelle-Aquitaine", "le Centre-Val de Loire"], "La pointe ouest (Rennes, Brest)."],
+["{M:freg}Quelle région porte le n° 4 ?", "l'Île-de-France", ["le Grand Est", "la Corse", "la Provence-Alpes-Côte d'Azur"], "La région de Paris."],
+["{M:freg}Quelle région porte le n° 5 ?", "le Grand Est", ["l'Occitanie", "la Bretagne", "les Pays de la Loire"], "À l'est (Strasbourg, Reims, Nancy)."],
+["{M:freg}Quelle région porte le n° 6 ?", "les Pays de la Loire", ["l'Île-de-France", "l'Auvergne-Rhône-Alpes", "la Provence-Alpes-Côte d'Azur"], "Autour de l'estuaire de la Loire (Nantes)."],
+["{M:freg}Quelle région porte le n° 7 ?", "le Centre-Val de Loire", ["la Provence-Alpes-Côte d'Azur", "la Corse", "la Bourgogne-Franche-Comté"], "Au sud de l'Île-de-France (Orléans, Tours)."],
+["{M:freg}Quelle région porte le n° 8 ?", "la Bourgogne-Franche-Comté", ["l'Occitanie", "le Grand Est", "les Pays de la Loire"], "Entre le Grand Est et Auvergne-Rhône-Alpes (Dijon, Besançon)."],
+["{M:freg}Quelle région porte le n° 9 ?", "la Nouvelle-Aquitaine", ["le Centre-Val de Loire", "l'Île-de-France", "la Provence-Alpes-Côte d'Azur"], "Le grand sud-ouest (Bordeaux), la plus vaste région."],
+["{M:freg}Quelle région porte le n° 10 ?", "l'Auvergne-Rhône-Alpes", ["la Corse", "les Hauts-de-France", "l'Île-de-France"], "Au centre-est (Lyon, Clermont-Ferrand, Grenoble)."],
+["{M:freg}Quelle région porte le n° 11 ?", "l'Occitanie", ["la Nouvelle-Aquitaine", "les Hauts-de-France", "les Pays de la Loire"], "Au sud (Toulouse, Montpellier)."],
+["{M:freg}Quelle région porte le n° 12 ?", "la Provence-Alpes-Côte d'Azur", ["la Corse", "la Normandie", "le Centre-Val de Loire"], "Au sud-est (Marseille, Nice)."],
+["{M:freg}Quelle région porte le n° 13 ?", "la Corse", ["le Grand Est", "les Hauts-de-France", "le Centre-Val de Loire"], "L'île de la Méditerranée (Ajaccio)."],
+["{M:freg}Sur cette carte, quel numéro correspond à la Bourgogne-Franche-Comté ?", "le n° 8", ["le n° 3", "le n° 5", "le n° 1"], "Entre le Grand Est et Auvergne-Rhône-Alpes (Dijon, Besançon)."],
+["{M:freg}Sur cette carte, quel numéro correspond à l'Occitanie ?", "le n° 11", ["le n° 9", "le n° 3", "le n° 5"], "Au sud (Toulouse, Montpellier)."],
+["{M:fvil}Quelle ville porte le n° 1 ?", "Paris", ["Rennes", "Bordeaux", "Montpellier"], "De loin la première aire urbaine de France."],
+["{M:fvil}Quelle ville porte le n° 2 ?", "Lyon", ["Strasbourg", "Bordeaux", "Toulouse"], "La 2e aire urbaine, au bord du Rhône."],
+["{M:fvil}Quelle ville porte le n° 3 ?", "Marseille", ["Montpellier", "Rennes", "Nice"], "La 3e aire urbaine, au bord de la Méditerranée."],
+["{M:fvil}Quelle ville porte le n° 4 ?", "Lille", ["Rennes", "Toulouse", "Nice"], "La grande ville de notre région, tout près de Steenvoorde (★)."],
+["{M:fvil}Quelle ville porte le n° 5 ?", "Toulouse", ["Lyon", "Strasbourg", "Nice"], "Au bord de la Garonne, capitale de l'aéronautique."],
+["{M:fvil}Quelle ville porte le n° 6 ?", "Bordeaux", ["Nantes", "Strasbourg", "Lyon"], "Au bord de la Garonne, près de l'océan."],
+["{M:fvil}Quelle ville porte le n° 7 ?", "Nice", ["Toulouse", "Bordeaux", "Lille"], "Sur la Côte d'Azur, près de l'Italie."],
+["{M:fvil}Quelle ville porte le n° 8 ?", "Nantes", ["Rennes", "Nice", "Bordeaux"], "Sur la Loire, près de l'océan."],
+["{M:fvil}Quelle ville porte le n° 9 ?", "Strasbourg", ["Bordeaux", "Paris", "Lille"], "Au bord du Rhin, près de l'Allemagne."],
+["{M:fvil}Quelle ville porte le n° 10 ?", "Montpellier", ["Lyon", "Toulouse", "Rennes"], "Près de la Méditerranée, une ville qui grandit vite."],
+["{M:fvil}Quelle ville porte le n° 11 ?", "Rennes", ["Toulouse", "Nantes", "Montpellier"], "La grande ville de Bretagne."],
+["{M:fvil}Sur cette carte, quel numéro correspond à Marseille ?", "le n° 3", ["le n° 2", "le n° 11", "le n° 8"], "La 3e aire urbaine, au bord de la Méditerranée."],
+["{M:fvil}Sur cette carte, quel numéro correspond à Toulouse ?", "le n° 5", ["le n° 7", "le n° 1", "le n° 6"], "Au bord de la Garonne, capitale de l'aéronautique."],
+["{M:monde}Quel continent porte le n° 1 ?", "l'Amérique du Nord", ["l'Asie", "l'Océanie", "l'Europe"], "Canada, États-Unis, Mexique."],
+["{M:monde}Quel continent porte le n° 2 ?", "l'Amérique du Sud", ["l'Océanie", "l'Afrique", "l'Europe"], "Brésil, Argentine… et la Guyane française."],
+["{M:monde}Quel continent porte le n° 3 ?", "l'Europe", ["l'Amérique du Sud", "l'Afrique", "l'Asie"], "Notre continent."],
+["{M:monde}Quel continent porte le n° 4 ?", "l'Afrique", ["l'Amérique du Sud", "l'Asie", "l'Antarctique"], "Au sud de la Méditerranée."],
+["{M:monde}Quel continent porte le n° 5 ?", "l'Asie", ["l'Amérique du Nord", "l'Océanie", "l'Antarctique"], "Le plus grand continent (Chine, Inde, Russie d'Asie)."],
+["{M:monde}Quel continent porte le n° 6 ?", "l'Océanie", ["l'Amérique du Nord", "l'Asie", "l'Europe"], "Australie, Nouvelle-Zélande… et la Nouvelle-Calédonie."],
+["{M:monde}Quel continent porte le n° 7 ?", "l'Antarctique", ["l'Amérique du Sud", "l'Afrique", "l'Asie"], "Le continent glacé du pôle Sud."],
+["{M:monde}Sur cette carte, quel numéro correspond à l'Afrique ?", "le n° 4", ["le n° 2", "le n° 5", "le n° 6"], "Au sud de la Méditerranée."],
+["{M:monde}Quelle ligne imaginaire est marquée A ?", "le cercle polaire arctique", ["l'équateur", "le cercle polaire antarctique", "le tropique du Cancer"], "Tout au nord."],
+["{M:monde}Quelle ligne imaginaire est marquée B ?", "le tropique du Cancer", ["le tropique du Capricorne", "le cercle polaire antarctique", "l'équateur"], "Dans l'hémisphère Nord."],
+["{M:monde}Quelle ligne imaginaire est marquée C ?", "l'équateur", ["le tropique du Capricorne", "le tropique du Cancer", "le cercle polaire arctique"], "Il partage la Terre en deux hémisphères."],
+["{M:monde}Quelle ligne imaginaire est marquée D ?", "le tropique du Capricorne", ["l'équateur", "le cercle polaire arctique", "le tropique du Cancer"], "Dans l'hémisphère Sud."],
+["{M:monde}Quelle ligne imaginaire est marquée E ?", "le cercle polaire antarctique", ["le tropique du Cancer", "le tropique du Capricorne", "l'équateur"], "Tout au sud."],
+["{M:monde}Quel océan est marqué F ?", "l'océan Pacifique", ["l'océan Glacial Arctique", "l'océan Indien", "l'océan Glacial Antarctique"], "Le plus grand océan."],
+["{M:monde}Quel océan est marqué G ?", "l'océan Atlantique", ["l'océan Indien", "l'océan Glacial Arctique", "l'océan Glacial Antarctique"], "Entre l'Amérique, l'Europe et l'Afrique."],
+["{M:monde}Quel océan est marqué H ?", "l'océan Indien", ["l'océan Pacifique", "l'océan Atlantique", "l'océan Glacial Antarctique"], "Entre l'Afrique, l'Asie et l'Australie."],
+["{M:monde}Quel océan est marqué I ?", "l'océan Glacial Arctique", ["l'océan Pacifique", "l'océan Indien", "l'océan Glacial Antarctique"], "Autour du pôle Nord."],
+["{M:monde}Quel océan est marqué J ?", "l'océan Glacial Antarctique", ["l'océan Pacifique", "l'océan Indien", "l'océan Glacial Arctique"], "Autour de l'Antarctique."],
+["{M:om}Quel territoire porte le n° 1 ?", "Saint-Pierre-et-Miquelon", ["la Guyane", "La Réunion", "la Polynésie française"], "Dans l'Atlantique nord, près du Canada."],
+["{M:om}Quel territoire porte le n° 2 ?", "la Guadeloupe et la Martinique", ["la Nouvelle-Calédonie", "la Polynésie française", "Mayotte"], "Les Antilles, dans la mer des Caraïbes."],
+["{M:om}Quel territoire porte le n° 3 ?", "la Guyane", ["Wallis-et-Futuna", "Saint-Pierre-et-Miquelon", "La Réunion"], "En Amérique du Sud, le seul territoire sur un continent."],
+["{M:om}Quel territoire porte le n° 4 ?", "Mayotte", ["la Polynésie française", "Wallis-et-Futuna", "la Nouvelle-Calédonie"], "Dans l'océan Indien, près de Madagascar."],
+["{M:om}Quel territoire porte le n° 5 ?", "La Réunion", ["la Polynésie française", "Wallis-et-Futuna", "la Guyane"], "Dans l'océan Indien, à l'est de Madagascar."],
+["{M:om}Quel territoire porte le n° 6 ?", "la Nouvelle-Calédonie", ["la Polynésie française", "Mayotte", "Wallis-et-Futuna"], "Dans le Pacifique, à l'est de l'Australie."],
+["{M:om}Quel territoire porte le n° 7 ?", "Wallis-et-Futuna", ["La Réunion", "la Nouvelle-Calédonie", "la Guadeloupe et la Martinique"], "Dans le Pacifique."],
+["{M:om}Quel territoire porte le n° 8 ?", "la Polynésie française", ["La Réunion", "les TAAF", "Mayotte"], "Dans le Pacifique (Tahiti)."],
+["{M:om}Quel territoire porte le n° 9 ?", "les TAAF", ["Wallis-et-Futuna", "La Réunion", "la Guadeloupe et la Martinique"], "Terres australes et antarctiques françaises, tout au sud de l'océan Indien."],
+["{M:om}Sur cette carte, quel numéro correspond à Mayotte ?", "le n° 4", ["le n° 7", "le n° 6", "le n° 5"], "Dans l'océan Indien, près de Madagascar."]
 ]},
 {id:'hg-g1',t:'Géographie · Les aires urbaines, une nouvelle géographie de la France mondialisée',s:'Partie 1 · Thème 1 — Dynamiques territoriales de la France contemporaine',f:`
 <div class="def"><b>Problématique :</b> quelle influence les villes exercent-elles sur le territoire français ? Quel rôle y joue la mondialisation ?</div>
@@ -1402,7 +1645,7 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P));localStorage.set
 const today=()=>{const d=new Date();return Math.floor((d-d.getTimezoneOffset()*6e4)/864e5)};
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const Q=[];S.forEach(s=>s.ch.forEach(c=>c.q.forEach((x,i)=>Q.push({id:c.id+'-'+i,s,c,q:x[0],a:x[1],w:x[2],x:x[3]}))));
-function fmt(t){return t.replace('{G}',graph()).replace(/\[([^\[\]|]+)\|([^\[\]|]+)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/√\{([^}]*)\}/g,'√<span class="rad">$1</span>')}
+function fmt(t){return t.replace(/\{M:(\w+)\}/g,(m,k)=>MAP[k]||'').replace('{G}',graph()).replace(/\[([^\[\]|]+)\|([^\[\]|]+)\]/g,'<span class="fr"><span>$1</span><span>$2</span></span>').replace(/\^\{([^}]*)\}/g,'<sup>$1</sup>').replace(/√\{([^}]*)\}/g,'√<span class="rad">$1</span>')}
 const box=q=>P[q.id]?P[q.id].b:0;
 const due=q=>P[q.id]&&P[q.id].d<=today();
 const level=qs=>qs.length?Math.round(qs.reduce((n,q)=>n+box(q),0)/(qs.length*5)*100):0;
