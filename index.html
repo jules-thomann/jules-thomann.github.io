@@ -125,6 +125,21 @@ function sC(cx,cy,r,c,o={}){return `<circle class="rg" cx="${cx}" cy="${cy}" r="
 function sP(d,c,o={}){return `<path class="rg" d="${d}" fill="${c||'none'}" fill-opacity="${c?(o.op??.45):0}" stroke="${o.ns?'none':(o.s||'currentColor')}" stroke-width="${o.w||2}" stroke-linecap="round" stroke-linejoin="round"${o.d?' stroke-dasharray="7 6"':''}/>`}
 const sFr=(x,y,n,d,s=22)=>sT(x,y-7,n,s)+sL(x-16,y,x+16,y)+sT(x,y+s+1,d,s);
 const sHex=(cx,cy,r,c)=>sP(Array.from({length:6},(_,i)=>{const a=Math.PI/3*i;return (i?'L':'M')+(cx+r*Math.cos(a)).toFixed(1)+' '+(cy+r*Math.sin(a)).toFixed(1)}).join('')+'Z',c);
+const sPs=(d,c,o={})=>sP(d,c,o).replace('class="rg" ','');
+/* --- France en hexagone régulier : on redessine les coordonnées --- */
+function mkXF(O,N){const m=P=>P.reduce((a,p)=>[a[0]+p[0]/6,a[1]+p[1]/6],[0,0]),c0=m(O),c1=m(N),ang=O.map(p=>Math.atan2(p[1]-c0[1],p[0]-c0[0])),TAU=2*Math.PI;
+ return (x,y)=>{const a=Math.atan2(y-c0[1],x-c0[0]);let k=0;
+  for(let i=0;i<6;i++){const d1=((a-ang[i])%TAU+TAU)%TAU,d2=((ang[(i+1)%6]-ang[i])%TAU+TAU)%TAU;if(d1<=d2){k=i;break}}
+  const A=O[k],B=O[(k+1)%6],ax=A[0]-c0[0],ay=A[1]-c0[1],bx=B[0]-c0[0],by=B[1]-c0[1],px=x-c0[0],py=y-c0[1],det=ax*by-ay*bx,u=(px*by-py*bx)/det,v=(ax*py-ay*px)/det,A2=N[k],B2=N[(k+1)%6];
+  return [c1[0]+u*(A2[0]-c1[0])+v*(B2[0]-c1[0]),c1[1]+u*(A2[1]-c1[1])+v*(B2[1]-c1[1])]}}
+const f1=v=>(+v.toFixed(1));
+function fx(s,T){return s.replace(/ d="([^"]*)"/g,(m,d)=>' d="'+d.replace(/(-?\d*\.?\d+)[ ,]+(-?\d*\.?\d+)/g,(q,x,y)=>{const [a,b]=T(+x,+y);return f1(a)+' '+f1(b)})+'"')
+ .replace(/cx="([^"]+)" cy="([^"]+)"/g,(m,x,y)=>{const [a,b]=T(+x,+y);return `cx="${f1(a)}" cy="${f1(b)}"`})
+ .replace(/<text x="([^"]+)" y="([^"]+)"([\s\S]*?)<\/text>/g,(m,x,y,r)=>{const [a,b]=T(+x,+y);return `<text x="${f1(a)}" y="${f1(b)}"`+r.replace(/<tspan x="[^"]*"/g,`<tspan x="${f1(a)}"`)+'</text>'})}
+const hexPts=(cx,cy,R)=>[[cx,cy-R],[cx+R*.866,cy-R/2],[cx+R*.866,cy+R/2],[cx,cy+R],[cx-R*.866,cy+R/2],[cx-R*.866,cy-R/2]].map(p=>p.map(f1));
+const HXN=hexPts(288,220,185),HX2=hexPts(250,140,130);
+const TB=mkXF([[283,40],[485,141],[472,340],[311,388],[142,357],[40,166]],HXN),T2=mkXF([[255,10],[405,85],[395,232],[276,268],[150,245],[75,105]],HX2);
+const HEXD=P=>'M'+P.map(p=>p.join(' ')).join('L')+'Z';
 const SK={};
 /* --- Maths --- */
 SK.inv=skF(600,165,sA(185,52,388,52,{bend:-.16,c:KC.r})+sT(286,18,'on retourne la 2e fraction !',15,{c:KC.r})+sFr(80,90,'2','5')+sT(130,99,'÷',28)+sC(180,96,26,KC.p,{op:.35,ns:1})+sFr(180,90,'3','7')+sT(232,99,'=',28)+sFr(282,90,'2','5')+sT(332,99,'×',28)+sC(390,96,26,KC.g,{op:.45,ns:1})+sFr(390,90,'7','3')+sT(442,99,'=',28)+sFr(495,90,'14','15')+sT(300,158,'diviser par une fraction = multiplier par son inverse',17,{b:1}),'Diviser, c\'est multiplier par l\'inverse');
@@ -139,7 +154,7 @@ SK.camps=skF(600,165,sB(15,15,250,130,'',KC.b)+sT(140,45,'Triple-Entente',21,{b:
 {const X=y=>30+(y-1917)*25;const ev=(y,lx,ly,t,c)=>sC(X(y),95,6,c||KC.r,{op:.9})+sT(lx,ly,t,14);SK.f1939=skF(620,200,sA(20,95,600,95,{bend:0,w:3})+ev(1917,75,32,'1917 · Lénine\nrévolution russe')+ev(1922,155,128,'1922\nURSS créée')+ev(1924,230,32,'1924 · mort de Lénine\nStaline au pouvoir')+ev(1933,430,32,'30 janv. 1933\nHitler chancelier',KC.o)+ev(1934,430,128,'1934 · émeute des\nligues à Paris',KC.b)+ev(1935,505,170,'1935 · lois\nde Nuremberg',KC.o)+ev(1936,555,32,'1936 · Front\npopulaire',KC.b)+ev(1936.5,560,128,'1936-38\nGrande Terreur')+sT(320,190,'rouge : URSS · orange : Allemagne · bleu : France',14,{c:MU}),'L\'entre-deux-guerres en dates clés');}
 SK.tota=skF(620,275,sB(215,105,190,60,'régime\ntotalitaire',KC.y,21,{b:1})+sT(310,40,'Staline (URSS)',16,{c:MU})+sT(310,62,'Hitler (Allemagne)',16,{c:MU})+sB(10,15,195,62,'un chef tout-puissant\nculte de la personnalité',KC.p,15)+sB(415,15,195,62,'un parti unique\npas d\'élections libres',KC.b,15)+sB(10,190,195,62,'la propagande\naffiches, radio, défilés',KC.g,15)+sB(415,190,195,62,'la terreur\ngoulag · camps',KC.o,15)+sB(215,205,190,62,'l\'embrigadement\nde la jeunesse',KC.v,15)+sA(235,110,175,80)+sA(385,110,445,80)+sA(235,160,175,190)+sA(385,160,445,190)+sA(310,165,310,203,{bend:0}),'Les 5 piliers d\'un régime totalitaire');
 /* --- Géographie --- */
-SK.fra=skF(620,285,sP('M255 10L405 85L395 232L276 268L150 245L75 105Z',KC.g,{op:.18})+sL(348,80,208,238,{c:'#868e96',w:38,op:.4})+sC(255,92,13,KC.r,{op:.9})+sT(255,74,'Paris',15,{b:1})+[[325,175,'Lyon'],[332,240,'Marseille'],[258,40,'Lille'],[232,232,'Toulouse'],[178,195,'Bordeaux'],[150,140,'Nantes'],[365,95,'Strasbourg']].map(([x,y,n])=>sC(x,y,7,KC.r,{op:.9})+sT(x,y-11,n,13)).join('')+sT(375,190,'▲▲',15,{c:MU})+sT(230,280,'▲▲▲',15,{c:MU})+sA(300,140,345,215,{c:KC.o,w:3})+sA(220,120,150,170,{c:KC.o,w:3})+sC(440,40,9,KC.r,{op:.9})+sT(458,46,'grande aire urbaine',15,{a:'start'})+sL(430,85,452,85,{c:'#868e96',w:16,op:.5})+sT(458,80,'diagonale des',15,{a:'start'})+sT(458,98,'faibles densités',15,{a:'start'})+sA(428,138,455,138,{c:KC.o,w:3,bend:0})+sT(462,134,'migrations vers',15,{a:'start'})+sT(462,152,'le sud et l\'ouest',15,{a:'start'})+sT(440,195,'▲',15,{c:MU})+sT(458,195,'montagnes :',15,{a:'start'})+sT(458,213,'faibles densités',15,{a:'start'})+sT(440,250,'fortes densités : villes,',14,{a:'start',c:MU})+sT(440,268,'littoraux, Nord, Rhône',14,{a:'start',c:MU}),'Croquis simplifié : où vivent les Français ?');
+SK.fra=skF(620,285,sPs(HEXD(HX2),KC.g,{op:.18})+fx(sL(348,80,208,238,{c:'#868e96',w:38,op:.4})+sC(255,92,13,KC.r,{op:.9})+sT(255,74,'Paris',15,{b:1})+[[325,175,'Lyon'],[332,240,'Marseille'],[258,40,'Lille'],[232,232,'Toulouse'],[178,195,'Bordeaux'],[150,140,'Nantes'],[365,95,'Strasbourg']].map(([x,y,n])=>sC(x,y,7,KC.r,{op:.9})+sT(x,y-11,n,13)).join('')+sT(375,190,'▲▲',15,{c:MU})+sT(230,280,'▲▲▲',15,{c:MU})+sA(245,99,172,140,{c:KC.o,w:3})+sA(255,106,215,200,{c:KC.o,w:3})+sA(268,102,335,205,{c:KC.o,w:3}),T2)+sC(440,40,9,KC.r,{op:.9})+sT(458,46,'grande aire urbaine',15,{a:'start'})+sL(430,85,452,85,{c:'#868e96',w:16,op:.5})+sT(458,80,'diagonale des',15,{a:'start'})+sT(458,98,'faibles densités',15,{a:'start'})+sA(428,138,455,138,{c:KC.o,w:3,bend:0})+sT(462,134,'migrations vers',15,{a:'start'})+sT(462,152,'le sud et l\'ouest',15,{a:'start'})+sT(440,195,'▲',15,{c:MU})+sT(458,195,'montagnes :',15,{a:'start'})+sT(458,213,'faibles densités',15,{a:'start'})+sT(440,250,'fortes densités : villes,',14,{a:'start',c:MU})+sT(440,268,'littoraux, Nord, Rhône',14,{a:'start',c:MU}),'Croquis simplifié : où vivent les Français ?');
 /* --- EMC --- */
 {const X=y=>30+(y-1848)*4.1;const ev=(y,lx,ly,yr,t,c)=>sC(X(y),115,7,c,{op:.95})+sH(lx-22,ly-15,44,19,c)+sT(lx,ly,yr,15,{b:1})+sT(lx,ly+18,t,14);SK.lib=skF(620,240,sA(15,115,605,115,{bend:0,w:3})+ev(1848,60,48,'1848','abolition de\nl\'esclavage',KC.g)+ev(1848,75,148,'1848','suffrage universel\nmasculin',KC.r)+ev(1864,110,200,'1864','droit de grève',KC.b)+ev(1881,165,48,'1881','liberté de\nla presse',KC.y)+ev(1882,215,148,'1882','école publique\nlaïque',KC.n)+ev(1884,245,10+20,'1884','liberté syndicale',KC.b)+ev(1901,290,200,'1901','liberté d\'association',KC.v)+ev(1905,300,70,'1905','laïcité',KC.n)+ev(1944,424,48,'1944','droit de vote\ndes femmes',KC.r)+ev(1981,545,148,'1981','abolition de la\npeine de mort',KC.g),'Vert : libertés individuelles · jaune : expression · bleu : droits sociaux · gris : conscience · rouge : droits politiques');}
 SK.cere=skF(620,185,sL(45,30,45,125,{w:3})+sB(47,32,22,40,'',KC.b,1,{r:2})+sB(69,32,22,40,'',null,1,{r:2})+sB(91,32,22,40,'',KC.r,1,{r:2})+sT(75,150,'drapeau tricolore\nla République',14)+sC(180,108,9,'currentColor',{op:.9})+sL(189,108,189,52)+sC(215,98,9,'currentColor',{op:.9})+sL(224,98,224,42)+sL(189,52,224,42,{w:5})+sT(200,150,'la Marseillaise\nhymne national',14)+[[300,55,KC.r],[320,48,KC.p],[340,58,KC.r],[310,72,KC.y],[332,74,KC.p]].map(([x,y,c])=>sC(x,y,10,c,{op:.8})).join('')+sL(320,82,310,125)+sL(320,82,320,125)+sL(320,82,332,125)+sP('M302 105Q320 115 338 105',KC.g)+sT(320,150,'dépôt de gerbe\nhommage',14)+sC(445,78,34,null)+sL(445,78,445,54,{w:3})+sL(445,78,462,88,{w:3})+sT(445,150,'minute de silence\nrecueillement',14)+sP('M540 125H586L578 115V58L563 32L548 58V115Z',KC.n)+sL(555,72,571,72)+sL(555,82,571,82)+sL(555,92,571,92)+sL(555,102,571,102)+sT(563,150,'monument aux morts\nles noms gravés',14),'Les symboles et les gestes du 11 Novembre');
@@ -174,22 +189,24 @@ const LAB=(mode,x,y,lab,num,s=14,o={})=>mode==='n'?(num==null?'':NB(x,y,num)):sT
 const poly=(pts,pj)=>'M'+pts.map(p=>pj(p).map(v=>v.toFixed(1)).join(' ')).join('L')+'Z';
 
 /* --- la France (hexagone) --- */
-const HEX='M283 40L485 141L472 340L311 388L142 357L40 166Z';
-const CORSE='M522 362L534 366L538 392L526 412L516 392Z';
-const FRb=(c=KC.g,op=.2)=>sP(HEX,c,{op})+sP(CORSE,c,{op});
+const CORSE='M478 336L490 340L494 366L482 386L472 366Z';
+const FRb=(c=KC.g,op=.2)=>sPs(HEXD(HXN),c,{op})+sPs(CORSE,c,{op});
 const RIV=[['la Seine','M352 208Q320 165 283 151T205 84',[232,108]],['la Loire','M332 302Q300 240 268 196Q230 200 190 212T72 222',[205,232]],['la Garonne','M246 378Q250 350 252 340Q215 310 179 290T104 276',[200,322]],['le Rhône','M440 240Q410 250 378 263Q384 310 386 362',[404,312]],['le Rhin','M478 245Q486 200 484 150T505 95',[512,205]]];
 const MNT=[['les Alpes',[445,290,20,36],[445,295]],['les Pyrénées',[232,372,58,11],[232,377]],['le Massif\ncentral',[305,288,32,28],[305,284]],['le Jura',[447,230,9,18],[418,222]],['les Vosges',[459,178,8,22],[430,172]]];
-const SEA=[['mer du Nord',[335,22]],['la Manche',[112,98]],['océan\nAtlantique',[55,292]],['mer Méditerranée',[392,418]]];
-const VOI=[['Royaume-Uni',[105,40]],['Belgique',[362,62]],['Luxembourg',[452,100]],['Allemagne',[565,150]],['Suisse',[545,245]],['Italie',[565,318]],['Espagne',[185,418]],['Andorre',[272,412]]];
-function mapFphy(mode){const n=mode==='n';let g=FRb();
- g+=MNT.map(([l,[x,y,rx,ry]],i)=>sE(x,y,rx,ry,KC.t,{op:.55})).join('');
- g+=RIV.map(([l,d])=>sP(d,null,{s:BLEU,w:3.5})).join('');
- g+=sC(283,151,5,'#212529',{op:1})+sT(296,146,'Paris',13,{a:'start',c:MU});
- g+=RIV.map(([l,d,[x,y]],i)=>n?NB(x,y,i+1):sT(x,y,l,15,{b:1,c:BLEU})).join('');
- g+=MNT.map(([l,e,[x,y]],i)=>n?NB(x,y,'ABCDE'[i]):sT(x,y,l,14,{b:1})).join('');
- return g}
+const SEA=[['mer du Nord',[330,22]],['la Manche',[168,66]],['océan\nAtlantique',[66,228]],['mer Méditerranée',[398,394]]];
+const VOI=[['Royaume-Uni',[130,36]],['Belgique',[398,62]],['Luxembourg',[466,106]],['Allemagne',[525,168]],['Suisse',[508,238]],['Italie',[510,300]],['Espagne',[160,388]],['Andorre',[232,404]]];
+function mapFphy(mode){const n=mode==='n';let h='',g='';
+ h+=MNT.map(([l,[x,y,rx,ry]],i)=>i===1?'':sE(x,y,rx,ry,KC.t,{op:.55})).join('');
+ h+=RIV.map(([l,d],i)=>i===4?'':sP(d,null,{s:BLEU,w:3.5})).join('');
+ h+=sC(283,151,5,'#212529',{op:1})+sT(296,146,'Paris',13,{a:'start',c:MU});
+ h+=RIV.map(([l,d,[x,y]],i)=>i===4?'':n?NB(x,y,i+1):sT(x,y,l,15,{b:1,c:BLEU})).join('');
+ h+=MNT.map(([l,e,[x,y]],i)=>i===1?'':n?NB(x,y,'ABCDE'[i]):sT(x,y,l,14,{b:1})).join('');
+ g+=`<ellipse class="rg" cx="212" cy="360" rx="64" ry="11" transform="rotate(30 212 360)" fill="${KC.t}" fill-opacity=".55" stroke="currentColor" stroke-width="1.5"/>`;
+ g+=sP('M452 232Q456 190 452 140T462 100',null,{s:BLEU,w:3.5});
+ g+=n?NB(196,372,'B')+NB(474,186,5):sT(186,384,'les Pyrénées',14,{b:1})+sT(462,190,'le Rhin',15,{b:1,c:BLEU,a:'start'});
+ return FRb()+fx(h,TB)+g}
 function mapFvoi(mode){const n=mode==='n';let g=FRb();
- g+=sT(283,200,'FRANCE',22,{b:1,c:MU});
+ g+=sT(288,226,'FRANCE',22,{b:1,c:MU});
  g+=SEA.map(([l,[x,y]],i)=>n?NB(x,y,i+1):sT(x,y,l,16,{b:1,c:BLEU})).join('');
  g+=VOI.map(([l,[x,y]],i)=>n?NB(x,y,'ABCDEFGH'[i]):sT(x,y,l,i===2||i===7?12:15,{b:1})).join('');
  return g}
@@ -207,24 +224,23 @@ const REG=[
  ['Nouvelle-\nAquitaine',[[82,245],[150,270],[200,255],[250,262],[270,300],[235,325],[215,370],[142,357]],[188,305],KC.p],
  ['Auvergne-\nRhône-Alpes',[[250,262],[300,250],[350,252],[420,258],[479,262],[476,295],[430,300],[390,320],[350,315],[300,295],[270,300]],[355,277],KC.b],
  ['Occitanie',[[215,370],[235,325],[270,300],[300,295],[350,315],[386,366],[311,388]],[290,345],KC.o],
- ['PACA',[[350,315],[390,320],[430,300],[476,295],[472,340],[386,366]],[425,330],KC.v],
- ['Corse',[[522,362],[534,366],[538,392],[526,412],[516,392]],[555,392],KC.y]];
+ ['PACA',[[350,315],[390,320],[430,300],[476,295],[472,340],[386,366]],[425,330],KC.v]];
 function mapReg(mode){const n=mode==='n';
- let g=REG.map(([l,pts,,c])=>sP('M'+pts.map(p=>p.join(' ')).join('L')+'Z',c,{op:.45})).join('');
- g+=REG.map(([l,,[x,y]],i)=>n?NB(x,y,i+1):sT(x,y,l,12,{b:1})).join('');
+ let h=REG.map(([l,pts,,c])=>sPs('M'+pts.map(p=>p.join(' ')).join('L')+'Z',c,{op:.45})).join('');
+ h+=REG.map(([l,,[x,y]],i)=>n?NB(x,y,i+1):sT(x,y,l,12,{b:1})).join('');
+ let g=fx(h,TB)+sPs(CORSE,KC.y,{op:.45})+(n?NB(512,362,13):sT(512,366,'Corse',12,{b:1,a:'start'}));
  if(!n)g+=sT(560,420,'PACA = Provence-\nAlpes-Côte d\'Azur',11,{c:MU});
  return g}
 
 /* --- les grandes aires urbaines --- */
 const VIL=[['Paris',283,151,15],['Lyon',378,263,10],['Marseille',387,353,10],['Lille',287,78,7],['Toulouse',252,340,7],['Bordeaux',179,290,7],['Nice',452,330,7],['Nantes',141,216,7],['Strasbourg',466,160,7],['Montpellier',328,348,6],['Rennes',162,179,6]];
 const VOFF=[[0,-21],[-26,-12],[44,14],[25,-6],[-4,22],[0,22],[0,-14],[-6,22],[-2,24],[0,-14],[0,-13]];
-function mapVil(mode){const n=mode==='n';let g=FRb(KC.g,.16);
- g+=VIL.map(([l,x,y,r])=>sC(x,y,r,KC.r,{op:.85})).join('');
- g+=sT(272,63,'★',15,{c:KC.r});
- g+=VIL.map(([l,x,y],i)=>{const [dx,dy]=VOFF[i];const L=Math.hypot(dx,dy),R=VIL[i][3]+12;return n?NB(x+dx/L*R,y+dy/L*R,i+1):sT(x+dx,y+dy+4,l,15,{b:1})}).join('');
- if(!n)g+=sT(258,60,'Steenvoorde',12,{a:'end',c:MU});
- g+=sC(545,40,13,KC.r,{op:.85})+sT(565,45,'Paris',13,{a:'start'})+sC(545,72,9,KC.r,{op:.85})+sT(565,77,'2e et 3e',13,{a:'start'})+sC(545,100,6,KC.r,{op:.85})+sT(565,105,'les autres',13,{a:'start'});
- return g}
+function mapVil(mode){const n=mode==='n';let h='';
+ h+=VIL.map(([l,x,y,r])=>sC(x,y,r,KC.r,{op:.85})).join('');
+ h+=sT(272,63,'★',15,{c:KC.r});
+ h+=VIL.map(([l,x,y],i)=>{const [dx,dy]=VOFF[i];const L=Math.hypot(dx,dy),R=VIL[i][3]+12;return n?NB(x+dx/L*R,y+dy/L*R,i+1):sT(x+dx,y+dy+4,l,15,{b:1})}).join('');
+ if(!n)h+=sT(258,60,'Steenvoorde',12,{a:'end',c:MU});
+ return FRb(KC.g,.16)+fx(h,TB)+sC(545,40,13,KC.r,{op:.85})+sT(565,45,'Paris',13,{a:'start'})+sC(545,72,9,KC.r,{op:.85})+sT(565,77,'2e et 3e',13,{a:'start'})+sC(545,100,6,KC.r,{op:.85})+sT(565,105,'les autres',13,{a:'start'})}
 
 /* --- le monde --- */
 const PW=([lo,la])=>[5+(lo+180)*1.333,10+(84-la)*1.45];
@@ -302,14 +318,14 @@ const MAP={
  fvil:skF(620,440,mapVil('n'),'Les grandes aires urbaines'),
  monde:skF(620,255,mapMonde('n'),'Continents : 1 à 7 · Lignes : A à E · Océans : F à J'),
  om:skF(620,255,mapOM('n'),'Les territoires ultramarins')};
-SK.c_monde=skF(620,255,mapMonde('l'),'Le monde : continents, océans, grandes lignes imaginaires');
-SK.c_fphy=skF(620,440,mapFphy('l'),'La France : fleuves et montagnes');
-SK.c_fvoi=skF(620,440,mapFvoi('l'),'La France : mers, océan et pays voisins');
-SK.c_freg=skF(620,440,mapReg('l'),'Les 13 régions de France métropolitaine (schéma)');
-SK.c_fvil=skF(620,440,mapVil('l'),'Les grandes aires urbaines');
-SK.c_om=skF(620,255,mapOM('l'),'La France d\'outre-mer');
-SK.c_e14=skF(620,468,mapE14(),'L\'Europe dans la Première Guerre mondiale');
-SK.c_e30=skF(620,415,mapE30(),'L\'Europe des années 1930 : démocraties et régimes totalitaires');
+SK.c_monde=skF(620,255,mapMonde('l'),'Carte 1 · Le monde : continents, océans, grandes lignes imaginaires');
+SK.c_fphy=skF(620,440,mapFphy('l'),'Carte 2 · La France : fleuves et montagnes');
+SK.c_fvoi=skF(620,440,mapFvoi('l'),'Carte 3 · La France : mers, océan et pays voisins');
+SK.c_freg=skF(620,440,mapReg('l'),'Carte 4 · Les 13 régions de France métropolitaine (schéma)');
+SK.c_fvil=skF(620,440,mapVil('l'),'Carte 5 · Les grandes aires urbaines');
+SK.c_om=skF(620,255,mapOM('l'),'Carte 6 · La France d\'outre-mer');
+SK.c_e14=skF(620,468,mapE14(),'Carte 7 · L\'Europe dans la Première Guerre mondiale');
+SK.c_e30=skF(620,415,mapE30(),'Carte 8 · L\'Europe des années 1930 : démocraties et régimes totalitaires');
 
 const S=[
 {id:'fr',nom:'Français',c:'#c8394f',ch:[
