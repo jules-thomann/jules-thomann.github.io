@@ -114,7 +114,8 @@ const THA=`<svg class="fig" viewBox="0 0 330 190" role="img" aria-label="Configu
 
 /* ============ CROQUIS (sketchnotes) ============ */
 const KC={y:'#ffd43b',p:'#f783ac',b:'#74c0fc',g:'#8ce99a',o:'#ffa94d',v:'#b197fc',r:'#e03131',n:'#ced4da',t:'#d9a066'},MU='var(--mut)';
-const skF=(w,h,body,cap)=>`<figure class="sk"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${(cap||'Croquis').replace(/<[^>]+>/g,'')}">${body}</svg>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
+let RID=0;const noRG=s=>s.replace(/ filter="url\(#rf\d+\)"/g,'').replace(/class="rg ln"/g,'class="ln"').replace(/class="rg" ?/g,'');
+const skF=(w,h,body,cap)=>{const id='rf'+(++RID);return `<figure class="sk"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${(cap||'Croquis').replace(/<[^>]+>/g,'')}"><filter id="${id}" filterUnits="userSpaceOnUse" x="-12" y="-12" width="${w+24}" height="${h+24}"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>${body.replace(/class="rg ln"/g,`class="ln" filter="url(#${id})"`).replace(/class="rg"/g,`filter="url(#${id})"`)}</svg>${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`};
 function sT(x,y,t,s=17,o={}){const L=String(t).split('\n');const sup=l=>l.replace(/[²³]/g,m=>`<tspan style="font-size:.68em" baseline-shift="super">${m==='²'?2:3}</tspan>`);return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" style="font-size:${s}px${o.b?';font-weight:700':''}${o.c?';fill:'+o.c:''}">${L.map((l,i)=>`<tspan x="${x}" dy="${i?(s*1.18).toFixed(1):0}">${sup(l)}</tspan>`).join('')}</text>`}
 function sTB(x,y,w,h,t,s,o){const n=String(t).split('\n').length;return sT(x+w/2,y+h/2-(n-1)*s*1.18/2+s*.34,t,s,o)}
 function sB(x,y,w,h,t,c,s=17,o={}){return `<rect class="rg" x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r??12}" fill="${c||'none'}" fill-opacity="${c?.45:0}" stroke="currentColor" stroke-width="2"${o.d?' stroke-dasharray="7 6"':''}/>`+(t?sTB(x,y,w,h,t,s,o):'')}
@@ -326,6 +327,7 @@ SK.c_fvil=skF(620,440,mapVil('l'),'Carte 5 · Les grandes aires urbaines');
 SK.c_om=skF(620,255,mapOM('l'),'Carte 6 · La France d\'outre-mer');
 SK.c_e14=skF(620,468,mapE14(),'Carte 7 · L\'Europe dans la Première Guerre mondiale');
 SK.c_e30=skF(620,415,mapE30(),'Carte 8 · L\'Europe des années 1930 : démocraties et régimes totalitaires');
+for(const k in MAP)MAP[k]=noRG(MAP[k]);for(const k of ['c_monde','c_fphy','c_fvoi','c_freg','c_fvil','c_om','c_e14','c_e30'])SK[k]=noRG(SK[k]);
 
 const S=[
 {id:'fr',nom:'Français',c:'#c8394f',ch:[
